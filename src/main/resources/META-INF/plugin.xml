@@ -1,14 +1,31 @@
 <idea-plugin>
     <id>com.fernandojimenez.mattecarbon.theme</id>
     <name>Carbon</name>
-    <version>3.0.0</version>
+    <!-- Kept in sync with `pluginVersion` in gradle.properties. -->
+    <version>4.0.0</version>
     <vendor email="luisfer.0793@gmail.com" url="https://github.com/luisfer0793">Luis Fernando Jiménez</vendor>
 
     <description><![CDATA[
-        A minimalist dark theme using comfortable UI colors.
+        <p>A minimalist dark theme using comfortable UI colors, built on top of the
+        <b>Islands</b> look introduced in JetBrains IDEs 2025.3.</p>
+        <ul>
+            <li>Islands UI by default &mdash; rounded editor and tool window panels.</li>
+            <li><b>JetBrains Mono</b> as the default editor and console font, ligatures on.</li>
+            <li>Completely italic-free syntax highlighting.</li>
+        </ul>
     ]]></description>
 
     <change-notes><![CDATA[
+        <b>4.0.0</b>
+        <ul>
+            <li>Support for 2025.3+ and the new Islands UI (<code>Islands Dark</code> parent theme).</li>
+            <li>Default editor and console font switched to JetBrains Mono.</li>
+            <li>Removed every italic font style from the color scheme.</li>
+            <li>Refreshed UI keys for the New UI: main toolbar, project tabs, run widget, tool window stripes.</li>
+            <li>Project migrated to the IntelliJ Platform Gradle Plugin 2.x.</li>
+        </ul>
+        <br>
+
         <b>3.0.0</b>
         <ul>
             <li>Fully support for 2019.3.x version.</li>
@@ -51,30 +68,11 @@
         </ul>
         <br>
 
-        <b>2.0.2</b>
-        <ul>
-            <li>Fixed some VCS colors.</li>
-            <li>Fixed some button colors.</li>
-        </ul>
-        <br>
-
-        <b>2.0.1</b>
-        <ul>
-            <li>Minor color changes.</li>
-        </ul>
-        <br>
-
         <b>2.0</b>
         <ul>
             <li>Added a completely new light base theme.</li>
             <li>Fixed some ui colors.</li>
             <li>Fixed some version control colors.</li>
-        </ul>
-        <br>
-
-        <b>1.1</b>
-        <ul>
-            <li>Fixed some VCS colors.</li>
         </ul>
         <br>
 
@@ -85,21 +83,14 @@
     ]]>
     </change-notes>
 
-    <!-- please see http://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/build_number_ranges.html for description -->
-    <idea-version since-build="191.0"/>
+    <!-- Islands UI ships as the default look since 2025.3 (build 253).
+         Kept in sync with `pluginSinceBuild` in gradle.properties. -->
+    <idea-version since-build="253"/>
 
-    <!-- please see http://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/plugin_compatibility.html
-         on how to target different products -->
-
-    <depends>com.intellij.modules.lang</depends>
+    <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <!-- Add your extensions here -->
-        <themeProvider id="550230d7-9636-4d03-9506-23e40b91bfb3" path="/matte_carbon_basics.theme.json"/>
+        <themeProvider id="550230d7-9636-4d03-9506-23e40b91bfb3"
+                       path="/themes/Carbon.theme.json"/>
     </extensions>
-
-    <actions>
-        <!-- Add your actions here -->
-    </actions>
-
 </idea-plugin>
