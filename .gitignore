@@ -4,3 +4,4 @@ out/
 .idea/
 *.iml
 .intellijPlatform/
+.DS_Store
