@@ -1,67 +1,42 @@
-<h1 align="center">Carbon Theme</h1>
+<h1 align="center">Carbon</h1>
 
 <p align="center">
-A minimalist dark theme for JetBrains IDEs, rebuilt on top of the
-<b>Islands</b> UI introduced in 2025.3.
+A minimalist dark theme for JetBrains IDEs, rebuilt on top of the Islands UI introduced in 2025.3.
 </p>
 
----
+<p align="center">
+  <img src="assets/logo.svg" alt="Carbon" width="700">
+</p>
 
-## What this fork changes
+## About
 
-This is a fork of [luisfer0793/theme-carbon](https://github.com/luisfer0793/theme-carbon),
-which has been unmaintained since 2019. The Carbon palette is untouched; everything
-around it was brought up to date:
+Carbon is a dark theme built around a calm, low-contrast palette on a deep blue-grey background.
 
-- **Islands UI out of the box.** The theme declares `"parentTheme": "Islands Dark"`, so the
-  editor and tool windows are rendered as rounded islands on a lighter window background —
-  no extra plugin and no `Appearance` toggle required.
-- **JetBrains Mono by default** for both the editor and the console, ligatures on.
-- **Zero italics.** Every italic and bold-italic font style was removed from the color
-  scheme, including the ones Carbon used to inherit silently from its parent scheme
-  (`Darcula`) — comments, static members, inlined debugger values, TODOs and friends.
-- **New UI keys.** Main toolbar, project tabs, tool window stripes, run widget, terminal,
-  inline banners and popups are colored explicitly instead of falling back to defaults.
-- **Modern build.** Migrated from the old `.iml`/DevKit layout to the
-  [IntelliJ Platform Gradle Plugin 2.x](https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html),
-  with resources under `src/main/resources`.
+It is based on [Carbon](https://github.com/luisfer0793/theme-carbon) by Luis Fernando Jiménez, unmaintained since 2019. This fork keeps the original colours and brings everything else up to date: the theme now inherits from **Islands Dark**, so the editor and tool windows render as rounded islands, the way JetBrains IDEs look by default since 2025.3.
 
-Requires **2025.3 (build 253) or newer**. There is no upper version bound.
+- Islands UI out of the box — no extra plugin, no setting to flip
+- **JetBrains Mono** as the default editor and console font
+- No italics anywhere in the syntax highlighting
+
+Requires **2025.3 (build 253) or newer**.
 
 ## Install
 
-**From a zip** — download or build `Carbon-<version>.zip`, then
-`Settings | Plugins | ⚙ | Install Plugin from Disk…` and restart the IDE.
-Pick the theme in `Settings | Appearance & Behavior | Appearance | Theme`.
+`Settings | Plugins | ⚙ | Install Plugin from Disk…`, pick the zip, restart the IDE, then choose **Carbon** in `Settings | Appearance & Behavior | Appearance | Theme`.
 
 ## Build
-
-With Gradle (also builds a Marketplace-ready distribution and can run the plugin verifier):
 
 ```bash
 gradle buildPlugin        # -> build/distributions/carbon-theme-<version>.zip
 gradle runIde             # sandbox IDE with the theme installed
-gradle verifyPlugin       # compatibility check against recommended IDEs
 ```
 
-Without a JDK — a theme plugin is pure resources, so the zip can be assembled directly:
+A theme is pure resources, so the zip can also be assembled without a JDK:
 
 ```bash
-./tools/package.sh        # -> build/distributions/Carbon-<version>.zip
+./tools/package.sh
 ```
-
-## Layout
-
-| Path | Purpose |
-| --- | --- |
-| `src/main/resources/META-INF/plugin.xml` | Plugin descriptor |
-| `src/main/resources/themes/Carbon.theme.json` | UI colors, Islands settings, icon palette |
-| `src/main/resources/themes/Carbon.xml` | Editor color scheme, fonts |
-| `gradle.properties` | Plugin version and target platform |
-
-The plugin version lives in `gradle.properties` and is mirrored in `plugin.xml`; keep the
-two in sync when releasing.
 
 ## Credits
 
-Original theme by [Luis Fernando Jiménez](https://github.com/luisfer0793).
+Original theme and colour palette by [Luis Fernando Jiménez](https://github.com/luisfer0793).
